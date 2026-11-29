@@ -1,28 +1,74 @@
-# Movie Poster 튜토리얼 시각 자료 교체 목록
+# 튜토리얼 화면 및 따라하기 검토
 
-현재 `MoviePosterDocumentation.docc/Resources`의 `xc-*.svg`와 `08-*.svg`는 Xcode·iPhone 화면을 설명하기 위한 안내 그림입니다. Xcode 버전, macOS 테마, 창 크기, 기기 모델이 고정되지 않은 상태에서는 SVG를 실제 화면과 완전히 동일하다고 보장할 수 없습니다. 최종 배포 전에 아래 실제 캡처로 교체하세요.
+## 최종 재검토 — 2026-11-29
 
-## 캡처 기준
+- 본 튜토리얼 51개 단계의 안내·설명 99개 문단을 생성된 DocC 데이터와 대조했습니다. 누락은 없습니다.
+- 코드 패널의 파일 이름을 누르면 전체 코드가 열리는 것을 브라우저에서 확인하고 복사 안내를 수정했습니다.
+- 포스터 크기 변수, 벽 재질, 벽 생성, 영상·배경 Mesh의 작성 위치를 단계별 코드와 맞췄습니다.
+- 기기 잠금 해제·신뢰, 계정 추가 경로, 서명 오류의 식별자 변경, 콘솔 열기, 영상 종료 후 재실행을 구체화했습니다.
+- Movie Poster Example.png와 Cat-Box.mp4의 파일명·내용이 앱, 실습 ZIP, 선택 시작 프로젝트에서 일치함을 확인했습니다.
+- 샘플 영상을 3840×2160·10초·무음 그대로 H.264 MP4로 변환했습니다. 이전 파일은 Reference-Media/Cat-Box-original.mp4에 보존했습니다.
+- 동영상의 첫 프레임을 미리보기로 사용해 세로형 포스터에서 가로형 영상으로 바뀔 때의 화면 높이 변화를 줄였습니다.
+- 로컬 미리보기의 동영상 Range 전송을 지원하는 서버를 8766 포트에서 실행했습니다. 브라우저에서 영상 시간 진행과 3840×2160 표시를 확인했습니다.
+- 31개 단계별 ARViewContainer와 ContentView의 조합은 iOS 17.0 / Swift 5 / MainActor 설정의 typecheck를 모두 통과했습니다. 기존 AVFoundation 사용 중단 경고는 남아 있습니다.
+- DocC 변환 진단은 0건이며 브라우저에서 설명 문단의 잘림과 이미지 로드 실패는 발견하지 못했습니다.
+- 실제 기기의 포스터 인식·추적·포털 배치·영상 재생은 이번 검토에서 실행하지 않았습니다. 아래 이전 기록보다 이 절의 결과를 우선합니다.
 
-- 튜토리얼에 사용할 Xcode 버전과 macOS 버전을 캡처에 맞춥니다.
-- 문서의 예시 이름 `Movie Poster`, `AR Resources`, `토이스토리 포스터.jpeg`, `토이스토리.mov`, Width `0.21 m`를 그대로 사용합니다.
-- Xcode 화면은 전체 창이 보이게 캡처하고, 해당 단계에서 눌러야 하는 메뉴·행·값이 읽히도록 오른쪽 인스펙터와 프로젝트 내비게이터를 포함합니다.
-- 실행 결과는 Simulator가 아니라 실제 ARKit 지원 iPhone 또는 iPad에서 캡처합니다.
-- 개인정보, Apple ID 이메일, 기기 일련번호는 캡처 전에 가립니다.
+기준: Xcode 27.1 (27A9275). 실제 화면 캡처의 계정 정보는 가렸습니다.
 
-## 필요한 파일
+## 반영한 멘토 피드백
 
-| 파일명 | 촬영 화면 | 교체할 안내 자료 |
-| --- | --- | --- |
-| `capture-01-project-template.png` | 새 프로젝트에서 iOS > App, SwiftUI, Swift가 선택된 화면 | `xc-new-project-template.svg` |
-| `capture-02-signing.png` | Target > Signing & Capabilities의 Team과 자동 서명 | `xc-signing-capabilities.svg` |
-| `capture-03-video-target-membership.png` | 영상 파일의 File Inspector > Target Membership | `xc-drag-video-file.svg` |
-| `capture-04-ar-resources.png` | Assets.xcassets 안의 AR Resources와 포스터 | `xc-assets-new-ar-group.svg`, `xc-assets-drag-poster.svg` |
-| `capture-05-physical-size.png` | 포스터 File Inspector의 Physical Size > Width/Height | `xc-file-inspector-width.svg` |
-| `capture-06-camera-permission.png` | Target > Info의 Privacy - Camera Usage Description | `xc-info-camera-usage.svg` |
-| `capture-07-device-run.png` | Xcode 실행 대상 메뉴에서 연결된 실제 기기 선택 | `xc-run-destination.svg` |
-| `capture-08-recognition.png` | 실제 기기 카메라에 포스터 전체와 AR 포털이 함께 보이는 화면 | `08-poster-framing.svg`, `08-device-test.svg` |
-| `capture-09-console-log.png` | Xcode 콘솔의 `포스터 인식 완료:` 로그 | `xc-console-log.svg` |
-| `capture-10-final-portal.png` | 최종 포털과 영상이 재생되는 실제 기기 화면 | `toy-story-poster.jpeg` 또는 최종 결과 안내 자료 |
+- 섹션의 목적과 이유를 설명하는 소개는 유지했습니다.
+- ‘포장지’ 대신 연결용 뷰의 이름과 역할을 명시합니다.
+- Assets.xcassets 선택 → + → AR and Textures → AR Resource Group 생성 → 이름 변경 → 이미지 추가를 순서대로 안내합니다.
+- 카메라 권한을 첫 실행 전에 등록합니다. Info 탭 위치, 새 행 추가, Key·Type·Value 입력, 기존 키가 있을 때의 조작을 설명합니다.
+- 중복 생성 방지 단계는 실행 지시와 이유 두 문단으로 구성해 DocC에서 누락되지 않도록 합니다.
+- 필수 뷰 함수 두 개를 함께 제공하고, createPortal의 임시 함수를 호출 단계에 제공해 단계별 컴파일 오류를 방지합니다.
+- 파일 전체 복사와 변경 줄 강조의 차이, 단계별 빌드·실행 기대 결과를 명시합니다.
+- 실제 포스터 이미지의 가로를 측정해 미터 단위로 입력하도록 수정했습니다. 임의 크기나 용지 전체 폭을 권장하지 않습니다.
+- 최종 예고편 영상은 앱 실행 녹화가 아닌 원본 영상 예시라고 명시합니다.
+- 단정적인 표현과 반복 안내를 줄이고, 코드 주석의 비유도 구체적인 역할 설명으로 바꿨습니다.
+- 기기의 iOS 버전에 맞춘 Minimum Deployments 설정, 수정 후 재실행, 콘솔 열기, 다른 영상 파일명 사용 방법을 보완했습니다.
 
-캡처를 받은 뒤에는 파일명과 문서의 `@Image(source:)`를 일대일로 바꾸고, 각 이미지의 설명도 실제 캡처에서 보이는 Xcode 버전·기기와 일치하도록 다시 작성해야 합니다.
+## 현재 실제 캡처
+
+| 화면 | 문서 리소스 |
+| --- | --- |
+| iOS App 템플릿 | xc-new-project-template-actual.png |
+| 새 프로젝트 옵션 | xc-new-project-options.png |
+| Swift 파일 생성 | xc-new-swift-file.png |
+| 영상 파일 추가 | xc-drag-video-file-actual.png |
+| 에셋 카탈로그 선택 | xc-assets-select-catalog.png |
+| AR Resource Group 생성 메뉴 | xc-assets-add-ar-resource-group.png |
+| 그룹에 포스터 등록 | xc-assets-poster-in-ar-resources.png |
+| 참조 이미지 실제 크기 | xc-ar-reference-image-inspector.png |
+| 서명 설정 | xc-signing-capabilities-actual.png |
+| Info 탭 카메라 권한 | xc-info-camera-usage-actual.png |
+
+## 검증 범위
+
+문서에서 참조하는 ARViewContainer 코드 31개를 설치된 iPhoneOS SDK로 typecheck했습니다. 최종 ARViewContainer와 ContentView도 함께 typecheck했습니다. DocC 변환과 브라우저에서 주요 수정 구간의 표시를 확인했습니다.
+
+50개 단계의 안내·설명 97개 문단을 생성된 DocC 데이터와 대조해 누락이 없음을 확인했습니다. 미디어와 코드 파일 참조 및 단계 간 코드 연결도 확인했습니다. DocC 변환 진단은 0건입니다.
+
+컴파일 통과는 기기 실행 검증과 다릅니다. 최종 영상 비율 계산에는 기존 AVFoundation 동기 API의 사용 중단 경고가 남아 있습니다.
+
+## 아직 필요한 실제 기기 검증
+
+사용자 요청에 따라 실제 기기 선택 메뉴와 인식 로그는 새로 캡처하지 않았습니다. 해당 단계에는 기존 안내 그림이 남아 있습니다.
+
+실제 iPhone·iPad에서 카메라 권한 허용, 포스터 인식, 포털 위치·기울기, 영상·오디오 재생을 확인하고 최종 결과를 녹화해야 합니다. 본 검토에서 실제 기기의 인식·재생까지 확인했다고 간주하지 않습니다.
+
+## 고양이 실습 자료와 선택 시작 프로젝트 (2026-11-29)
+
+- 새 프로젝트 생성부터의 본문은 유지하고 시작 프로젝트는 별도 선택 자료 페이지로 제공합니다.
+- Movie Poster Example.png와 Cat-Box.mp4를 실습 자료 ZIP 및 선택 시작 프로젝트의 Materials 폴더에 포함했습니다.
+- ARViewContainer.swift는 구현 전 상태, ContentView.swift는 기본 화면 상태입니다. 영상 추가·권한·참조 이미지 등록은 본문에서 진행합니다.
+- 단계별 코드와 완성 앱의 영상 이름을 Cat-Box.mp4로 통일했습니다.
+- 고양이 참조 이미지와 영상 파일 화면, 계정이 없는 시작 프로젝트 설정을 Xcode 27.1에서 다시 캡처했습니다.
+- 토이스토리는 마지막 응용 예시로만 문서에 참조되며 다운로드 ZIP에는 포함되지 않습니다. 기존 자료는 Reference-Media에 보존했습니다.
+- 샘플 영상은 Xcode에서 3840×2160, 10초, 오디오 없음으로 확인했습니다.
+
+선택 시작 프로젝트는 일반 iOS 대상·서명 없이 전체 빌드에 성공했습니다. 완성 앱의 Swift 파일은 iOS 17.0 대상으로 typecheck를 통과했습니다(기존 AVFoundation 사용 중단 경고는 남음). 전체 앱 빌드는 이 환경의 Asset Catalog 도구 단계에서 완료되지 않아 성공으로 기록하지 않습니다. 브라우저 최종 육안 확인은 Mac 잠금으로 중단됐습니다. 두 다운로드 URL은 HTTP 200과 ZIP 내용·원본 일치로 확인했습니다.
+
+새 Movie Poster Example 포스터로 교체 후 Xcode 27.1에서 참조 이미지의 대비·질감 경고가 사라진 것을 확인했습니다. 본문의 해당 경고 안내를 삭제하고 세로형 크기·레터박스 설명을 수정했습니다. 실제 기기 인식은 별도 확인이 필요합니다.

@@ -45,13 +45,13 @@
 <rect x="520" y="312" width="220" height="70" rx="8" fill="#ffffff" stroke="#d8d8dc" stroke-width="1" opacity="0.97"/>
 <rect x="534" y="326" width="42" height="42" rx="6" fill="#8e8e93"/>
 <path d="M548 340 l14 7 l-14 7 z" fill="#ffffff"/>
-<text x="588" y="346" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="start">토이스토리.mov</text>
+<text x="588" y="346" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="start">Cat-Box.mp4</text>
 <text x="588" y="364" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#6e6e73" text-anchor="start">드래그해서 파란 폴더 안으로</text>
 <path d="M560 382 q40 40 -100 60" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-dasharray="5,5"/>
 <path d="M455 440 l-10 -6 l4 12 z" fill="#0a84ff"/>
 <rect x="383" y="446" width="500" height="220" rx="10" fill="#000000" opacity="0.18"/>
 <rect x="380" y="440" width="500" height="220" rx="10" fill="#ffffff" stroke="#d8d8dc" stroke-width="1"/>
-<text x="404" y="474" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="start">다음 항목에 대한 옵션을 선택하십시오: “토이스토리.mov”</text>
+<text x="404" y="474" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="start">다음 항목에 대한 옵션을 선택하십시오: “Cat-Box.mp4”</text>
 <rect x="404" y="510" width="16" height="16" rx="3" fill="#0a84ff"/>
 <text x="412" y="522" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
 <text x="428" y="523" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="start">Copy items if needed</text>

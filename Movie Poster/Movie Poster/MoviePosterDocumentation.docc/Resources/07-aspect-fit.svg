@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#111"/><rect x="150" y="90" width="900" height="520" fill="#050505" stroke="#555" stroke-width="6"/><rect x="210" y="210" width="780" height="280" fill="#376ad4"/><path d="M240 460L960 240" stroke="#fff" stroke-opacity=".35" stroke-width="12"/><text x="600" y="155" fill="#fff" font-family="sans-serif" font-size="32" text-anchor="middle">Aspect Fit</text><text x="600" y="565" fill="#aaa" font-family="sans-serif" font-size="28" text-anchor="middle">Original ratio preserved + black letterbox</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<rect width="1100" height="760" fill="#f5f6f8"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#17202a">
+<text x="550" y="58" font-size="30" font-weight="700">세로 포스터 안에 가로 영상을 넣으면</text>
+<text x="275" y="112" font-size="24">포스터 · 2:3</text>
+<rect x="115" y="145" width="320" height="480" rx="3" fill="#f6d6bc" stroke="#876447" stroke-width="3"/>
+<text x="275" y="362" font-size="24">Movie Poster</text><text x="275" y="401" font-size="24">Example</text>
+<text x="275" y="666" font-size="21">가로 21cm × 세로 31.5cm</text>
+<path d="M475 383h105m-20-17 20 17-20 17" stroke="#555" stroke-width="5" fill="none"/>
+<text x="795" y="112" font-size="24">포털 안쪽의 배경과 영상</text>
+<rect x="635" y="145" width="320" height="480" fill="#111" stroke="#555" stroke-width="3"/>
+<text x="795" y="225" fill="#fff" font-size="22">검은 배경</text>
+<rect x="635" y="295" width="320" height="180" fill="#3679c9"/>
+<text x="795" y="378" fill="#fff" font-size="23">가로 영상 · 16:9</text>
+<text x="795" y="410" fill="#fff" font-size="20">원본 비율 유지</text>
+<text x="795" y="558" fill="#fff" font-size="22">검은 배경</text>
+<text x="795" y="666" font-size="21">가로는 맞추고, 위아래 여백은 검게</text>
+<text x="550" y="721" font-size="19" fill="#555">이미지·영상 비율을 설명하는 정면도입니다. 포털의 깊이는 생략했습니다.</text>
+</g></svg>

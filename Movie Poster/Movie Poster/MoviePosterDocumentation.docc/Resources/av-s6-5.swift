@@ -12,7 +12,7 @@ struct ARViewContainer: UIViewRepresentable {
     // SwiftUI가 UIViewRepresentable을 만들 때 이 객체도 함께 생성합니다.
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    // ARView가 화면에 처음 만들어질 때 한 번 호출됩니다.
+    // SwiftUI가 UIKit 뷰를 생성할 때 호출됩니다.
     func makeUIView(context: Context) -> ARView {
         // 카메라 화면과 RealityKit 콘텐츠를 표시할 ARView를 만듭니다.
         let arView = ARView(frame: .zero)
@@ -63,7 +63,7 @@ struct ARViewContainer: UIViewRepresentable {
         // ARView를 강하게 잡으면 순환 참조가 생길 수 있으므로 weak로 보관합니다.
         weak var arView: ARView?
 
-        // 포스터가 계속 인식될 때 포털이 여러 개 생기는 것을 막습니다.
+        // 새 이미지 앵커 알림이 와도 포털은 한 번만 만듭니다.
         private var portalWasAdded = false
 
         // AVPlayer가 지역 변수로 사라지지 않도록 프로퍼티로 보관합니다.
@@ -97,10 +97,10 @@ struct ARViewContainer: UIViewRepresentable {
             // 일반 2D 영상만 사용합니다.
             // Spatial Video는 좌우 시점 정보가 포함될 수 있으므로
             // 현재 학습 단계에서는 단일 화면 Video를 사용합니다.
-            let videoURL = Bundle.main.url(forResource: "토이스토리", withExtension: "mov")
+            let videoURL = Bundle.main.url(forResource: "Cat-Box", withExtension: "mp4")
 
             guard let videoURL else {
-                print("토이스토리.mov를 앱 번들에서 찾을 수 없습니다. Target Membership를 확인하세요.")
+                print("Cat-Box.mp4를 앱 번들에서 찾을 수 없습니다. Target Membership를 확인하세요.")
                 return false
             }
             print("영상 파일 발견: \(videoURL.lastPathComponent)")
@@ -126,11 +126,11 @@ struct ARViewContainer: UIViewRepresentable {
             let frameMaterial = SimpleMaterial(color: .black, isMetallic: false)
 
             // 관람자 쪽으로 갈수록 벽이 바깥으로 벌어지는 거리입니다.
-            // 뒤쪽 모서리는 영상 화면에 정확히 붙고, 앞쪽 모서리만 확장됩니다.
+            // 뒤쪽 모서리는 포스터 크기에 맞추고, 앞쪽 모서리만 확장합니다.
             let flare: Float = 0.10
 
             // 네 패널은 모두 같은 뒤쪽 네 모서리에서 시작합니다.
-            // 그래서 영상 화면과 벽 사이에 틈이 생기지 않습니다.
+            // 포스터 크기의 배경과 벽이 연결되도록 좌표를 맞춥니다.
             let backY = -depth
             let frontY: Float = 0
             let backHalfWidth = width / 2
@@ -190,7 +190,7 @@ struct ARViewContainer: UIViewRepresentable {
             let screenHeight: Float
 
             // 영상을 포스터 안에 완전히 들어오도록 aspect fit 합니다.
-            // 남는 공간은 포스터와 프레임의 검은 영역으로 보입니다.
+            // 영상 주변의 여백은 다음 섹션에서 검은 배경으로 채웁니다.
             if videoAspectRatio > posterAspectRatio {
                 screenWidth = width
                 screenHeight = width / videoAspectRatio

@@ -11,7 +11,7 @@ struct ARViewContainer: UIViewRepresentable {
     // SwiftUI가 UIViewRepresentable을 만들 때 이 객체도 함께 생성합니다.
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    // ARView가 화면에 처음 만들어질 때 한 번 호출됩니다.
+    // SwiftUI가 UIKit 뷰를 생성할 때 호출됩니다.
     func makeUIView(context: Context) -> ARView {
         // 카메라 화면과 RealityKit 콘텐츠를 표시할 ARView를 만듭니다.
         let arView = ARView(frame: .zero)

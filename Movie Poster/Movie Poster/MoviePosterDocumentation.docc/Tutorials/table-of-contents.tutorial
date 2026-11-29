@@ -7,4 +7,8 @@
         @Image(source: "portal.svg", alt: "어두운 영화관 벽 안쪽에 파란색과 보라색 영상 화면이 있는 AR 포털")
         @TutorialReference(tutorial: "doc:MoviePosterTutorial")
     }
+    @Chapter(name: "선택 자료") {
+        @Image(source: "Movie Poster Example.png", alt: "선택 사항인 시작 프로젝트의 고양이 실습 이미지")
+        @TutorialReference(tutorial: "doc:StarterProject")
+    }
 }
