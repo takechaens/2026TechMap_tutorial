@@ -83,24 +83,20 @@
             @Step {
                 **iPhone 또는 iPad를 Mac에 연결합니다.** 새 프로젝트를 만들거나 시작 프로젝트를 열면 파일 목록이 있는 Xcode 메인 화면이 나타납니다. 이제 실제 기기에 앱을 설치할 준비를 합니다.
 
-                기기를 케이블로 연결하고 잠금을 해제합니다. 기기에 “이 컴퓨터를 신뢰하시겠습니까?”가 나타나면 **신뢰**를 누르고 기기 암호를 입력합니다.\
-                \
-                다음 단계에서는 Xcode에서 앱의 설정 화면을 엽니다. 코드는 아직 수정하지 않습니다.
+                기기를 케이블로 연결하고 잠금을 해제합니다. 기기에 “이 컴퓨터를 신뢰하시겠습니까?”가 나타나면 **신뢰**를 누르고 기기 암호를 입력합니다. 다음 단계에서는 Xcode에서 앱의 설정 화면을 엽니다. 코드는 아직 수정하지 않습니다.
 
             }
 
             @Step {
                 **앱의 설정 화면을 엽니다.** Xcode 왼쪽 맨 위의 파란 **Movie Poster 프로젝트 아이콘**을 클릭합니다. 가운데 **TARGETS → Movie Poster**를 선택하고, 위쪽 **Signing & Capabilities** 탭을 엽니다.
 
-                **왜 TARGETS를 선택하나요?** 프로젝트는 파일을 모아 둔 곳이고, 타깃은 실제로 만들 앱의 설정입니다. 지금은 기기에 설치할 앱을 설정합니다. **Team**과 **Bundle Identifier**가 보이면 올바른 화면입니다. 코드가 보이면 왼쪽 맨 위의 파란 프로젝트 아이콘을 다시 선택하세요.\
-                \
-                TARGETS에서는 앱 이름 Movie Poster를 선택합니다.
+                **왜 TARGETS를 선택하나요?** 프로젝트는 파일을 모아 둔 곳이고, 타깃은 실제로 만들 앱의 설정입니다. 지금은 기기에 설치할 앱을 설정합니다. **Team**과 **Bundle Identifier**가 보이면 올바른 화면입니다. 코드가 보이면 왼쪽 맨 위의 파란 프로젝트 아이콘을 다시 선택하세요. TARGETS에서는 앱 이름 Movie Poster를 선택합니다.
 
-                @Image(source: "xc-starter-signing-actual.png", alt: "Xcode 27.1의 실제 Signing & Capabilities 화면. 왼쪽 프로젝트와 TARGETS의 Movie Poster가 보이고 자동 서명이 선택돼 있다. Team은 None이고 Bundle Identifier는 예시 값이다")
+                @Image(source: "xc-signing-focus.svg", alt: "Xcode 27.1의 실제 Signing & Capabilities 화면. 왼쪽 프로젝트와 TARGETS의 Movie Poster가 보이고 자동 서명이 선택돼 있다. Team은 None이고 Bundle Identifier는 예시 값이다")
             }
 
             @Step {
-                **Automatically manage signing**을 체크하고 **Team**에서 본인의 계정을 선택합니다. 목록에 없다면 **Add an Account**로 Apple ID에 로그인합니다. 해당 메뉴가 보이지 않으면 **Xcode → Settings → Accounts → +**에서 계정을 추가한 뒤 돌아옵니다.
+                **Automatically manage signing**을 체크하고 **Team**에서 본인의 계정을 선택합니다. 목록에 없다면 **Add an Account**로 Apple ID에 로그인합니다. 해당 메뉴가 보이지 않으면 **Xcode → Settings → Accounts**의 `+`에서 계정을 추가한 뒤 돌아옵니다.
 
                 Xcode 상단 실행 대상에는 연결한 iPhone 또는 iPad를 선택합니다.\
                 \
@@ -115,16 +111,15 @@
                 **기기에서 실행할 수 있는 최소 iOS 버전을 확인합니다.** TARGETS의 **Movie Poster → General → Minimum Deployments**에서 iOS 값을 연결한 기기의 iOS 버전 이하로 설정합니다. 이 튜토리얼 코드는 iOS 17.0을 기준으로 컴파일할 수 있습니다.
 
                 기기의 버전은 **설정 → 일반 → 정보 → iOS 버전**에서 확인합니다. 예를 들어 기기가 iOS 18이라면 Minimum Deployments를 17.0으로 설정할 수 있습니다. Xcode가 지원하지 않는 기기 버전이거나 기기가 실행 대상에 나타나지 않으면 연결 상태와 Xcode의 기기 준비 상태를 먼저 확인하세요.
+
             }
 
             @Step {
                 실습 자료의 **`Cat-Box.mp4` 파일만** Xcode 왼쪽 앱 폴더(`Movie Poster`)로 드래그합니다. 추가 창에서 **Copy items if needed**와 앱 타깃 **Movie Poster**를 선택하고 **Finish**를 누릅니다.
 
-                영상을 프로젝트 안으로 복사해야 원래 파일을 옮겨도 앱에서 찾을 수 있습니다. Xcode 버전에 따라 추가 창이 다르면, 추가된 영상 파일을 선택하고 오른쪽 **File Inspector → Target Membership**에서 앱 타깃이 선택됐는지 확인하세요.\
-                \
-                포스터 이미지는 2번 섹션에서 **AR Resources**에 추가합니다.
+                영상을 프로젝트 안으로 복사해야 원래 파일을 옮겨도 앱에서 찾을 수 있습니다. Xcode 버전에 따라 추가 창이 다르면, 추가된 영상 파일을 선택하고 오른쪽 **File Inspector → Target Membership**에서 앱 타깃이 선택됐는지 확인하세요. 포스터 이미지는 2번 섹션에서 **AR Resources**에 추가합니다.
 
-                @Image(source: "xc-cat-video-actual.png", alt: "실제 Xcode에서 Cat-Box.mp4 파일과 Movie Poster Target Membership을 확인하는 화면")
+                @Image(source: "xc-video-target-focus.svg", alt: "실제 Xcode에서 Cat-Box.mp4 파일과 Movie Poster Target Membership을 확인하는 화면")
             }
 
             @Step {
@@ -132,15 +127,19 @@
 
                 **왜 먼저 설정하나요?** 앱이 카메라에 접근할 때 iOS가 이 설명을 사용자에게 보여줍니다. 값이 없으면 앱이 종료될 수 있으므로, 카메라 화면을 실행하기 전에 추가합니다. 코드 파일이나 별도의 Info.plist 파일을 만들 필요는 없습니다.
 
-                @Image(source: "xc-starter-info-actual.png", alt: "Xcode 27.1의 실제 Info 탭. TARGETS의 Movie Poster와 Custom iOS Target Properties 목록이 보인다")
+                @Image(source: "xc-info-focus.svg", alt: "Xcode 27.1의 실제 Info 탭. TARGETS의 Movie Poster와 Custom iOS Target Properties 목록이 보인다")
             }
 
             @Step {
-                **Custom iOS Target Properties**의 기존 행에 마우스를 올리고 나타나는 `+`를 눌러 새 행을 추가합니다. **Key**에 `Privacy - Camera Usage Description`을 입력하거나 자동완성 목록에서 선택합니다. **Type**은 `String`으로 두고, **Value**에는 `영화 포스터를 인식하기 위해 카메라를 사용합니다`를 입력한 뒤 Return을 누릅니다.
+                **카메라 권한 항목을 추가합니다.** Custom iOS Target Properties의 기존 행에 마우스를 올리고 나타나는 `+`를 누릅니다. 아래 값을 입력한 뒤 Return을 누릅니다.
 
-                **확인:** 목록에 해당 Key와 입력한 Value가 보이면 완료입니다. 이미 같은 Key가 있다면 새 행을 만들지 말고 기존 Value를 수정하세요. 내부 키 이름은 `NSCameraUsageDescription`이며, Xcode에는 읽기 쉬운 Privacy 이름으로 표시됩니다.\
+                **Key:** `Privacy - Camera Usage Description` (입력하거나 자동완성에서 선택)\
+                **Type:** `String`\
+                **Value:** `영화 포스터를 인식하기 위해 카메라를 사용합니다`\
                 \
-                앞 단계의 캡처는 Info 탭의 위치를 보여줍니다. 이 단계에서는 새로 입력한 Key와 Value가 목록에 나타나는지 직접 확인합니다.
+                **확인:** 입력한 Key와 Value가 목록에 보이면 완료입니다. 같은 Key가 이미 있다면 새 행을 만들지 말고 기존 Value를 수정하세요.\
+                \
+                내부 키 이름은 `NSCameraUsageDescription`입니다. Xcode에는 읽기 쉬운 Privacy 이름으로 표시됩니다. 앞 단계의 캡처에서 Info 탭의 위치를 확인하고, 이 단계에서는 입력한 항목이 목록에 나타나는지 확인하세요.
 
             }
 
@@ -159,16 +158,14 @@
             @Step {
                 이제 `ARViewContainer`를 SwiftUI 화면에 표시합니다. `ContentView.swift`를 열고 아래 코드로 파일 전체를 교체합니다.
 
+                **작성 위치:** 아래 코드는 `ContentView.swift` 전체입니다. 기존 내용을 전체 교체하면 중괄호나 Preview 코드가 중복되는 것을 피할 수 있습니다.\
+                \
                 • `ARViewContainer()`는 앞 단계에서 만든 연결용 뷰를 화면에 표시합니다.\
                 • `.ignoresSafeArea()`를 붙이면 카메라 화면이 노치·홈 인디케이터 영역까지 화면 전체를 채웁니다.\
                 \
-                이제 `Product → Build` (⌘B)로 두 파일이 컴파일되는지 확인합니다. 실제 기기를 선택하고 ▶︎로 실행하면, 처음에는 카메라 권한 요청에서 **허용**을 누릅니다. 카메라 영상 위에 포털이나 예고편은 아직 표시되지 않습니다.\
+                이제 `Product → Build` (⌘B)로 두 파일이 컴파일되는지 확인합니다. 실제 기기를 선택하고 ▶︎로 실행하면, 처음에는 카메라 권한 요청에서 **허용**을 누릅니다. 카메라 영상 위에 포털이나 예고편은 아직 표시되지 않습니다. 신뢰 관련 경고가 나오면 **설정 → 일반 → VPN 및 기기 관리**에서 본인의 개발자 앱을 신뢰한 뒤 다시 실행합니다.\
                 \
-                **확인:** 빌드 성공 후 카메라 영상이 보이는지 확인하세요. 검은 화면이 계속되면 카메라 권한을 확인합니다. 서명 오류라면 Team과 실행 대상을 확인합니다. 개발자 모드가 필요하다는 안내가 나오면 기기의 **설정 → 개인정보 보호 및 보안 → 개발자 모드**에서 켠 뒤 재시동합니다.\
-                \
-                신뢰 관련 경고가 나오면 **설정 → 일반 → VPN 및 기기 관리**에서 본인의 개발자 앱을 신뢰한 뒤 다시 실행합니다.\
-                \
-                **작성 위치:** 아래 코드는 `ContentView.swift` 전체입니다. 기존 내용을 전체 교체하면 중괄호나 Preview 코드가 중복되는 것을 피할 수 있습니다.
+                **확인:** 빌드 성공 후 카메라 영상이 보이는지 확인하세요. 검은 화면이 계속되면 카메라 권한을 확인합니다. 서명 오류라면 Team과 실행 대상을 확인합니다. 개발자 모드가 필요하다는 안내가 나오면 기기의 **설정 → 개인정보 보호 및 보안 → 개발자 모드**에서 켠 뒤 재시동합니다.
 
                 @Code(name: "ContentView.swift", file: "cv.swift", reset: true)
             }
@@ -189,29 +186,27 @@
             }
 
             @Step {
-                **AR Resource Group을 만듭니다.** Assets.xcassets 안의 에셋 목록 왼쪽 아래 `+`를 클릭하고, **AR and Textures**에 마우스를 올린 뒤 오른쪽 하위 메뉴에서 **AR Resource Group**을 선택합니다. 새 그룹을 선택하고 Return을 눌러 이름을 `AR Resources`로 바꿉니다.
+                **AR Resource Group을 만듭니다.** Assets.xcassets 안의 에셋 목록 왼쪽 아래 `+`를 클릭합니다. **AR and Textures → AR Resource Group**을 선택합니다. 새 그룹을 선택하고 Return을 눌러 이름을 `AR Resources`로 바꿉니다. 이미 같은 이름이라면 그대로 둡니다.
 
-                이미 같은 이름이라면 그대로 둡니다.\
-                \
                 코드에서도 `AR Resources`라는 이름으로 이미지를 찾으므로 공백과 철자를 맞춥니다.\
                 \
-                **확인:** 에셋 목록에 **AR Resources** 그룹이 생기면 완료입니다. 메뉴가 보이지 않으면 왼쪽에서 Assets.xcassets를 먼저 선택했는지 확인하세요.\
+                **확인:** 에셋 목록에 **AR Resources** 그룹이 생기면 완료입니다.\
                 \
-                프로젝트 파일 목록의 +가 아니라 에셋 목록 아래의 +를 사용합니다.
+                **메뉴가 보이지 않으면:** 왼쪽에서 Assets.xcassets를 먼저 선택하세요. 프로젝트 파일 목록이 아니라 **에셋 목록 아래**의 `+`를 사용합니다. AR and Textures에 마우스를 올리면 오른쪽에 하위 메뉴가 열립니다.
 
-                @Image(source: "xc-cat-add-group-actual.png", alt: "Xcode의 + 메뉴에서 AR and Textures와 AR Resource Group을 선택하는 화면")
+                @Image(source: "xc-group-menu-focus.svg", alt: "Xcode의 + 메뉴에서 AR and Textures와 AR Resource Group을 선택하는 화면")
             }
 
             @Step {
                 이제 방금 만든 **AR Resources** 그룹 안에 포스터 이미지를 넣습니다.
 
+                **작성 위치:** 에셋 카탈로그에서 하는 작업이라 코드는 아직 그대로입니다.\
+                \
                 **1)** `Assets.xcassets` 안의 **AR Resources** 그룹을 더블클릭합니다.\
                 **2)** 실습 자료의 `Movie Poster Example.png` 파일을 **AR Resources 그룹 안쪽**으로 드래그합니다. `Assets.xcassets`의 최상위가 아니라 반드시 그룹 안쪽에 넣어야 합니다.\
                 **3)** 포스터가 그룹 안에 들어가고 미리보기와 이름이 표시되면 성공입니다.\
                 \
-                이 단계에서는 포스터 파일을 Xcode 프로젝트 폴더에 다시 추가하는 것이 아닙니다. 이미 준비한 이미지 파일을 `AR Resources` 화면 안으로 드래그하면 됩니다.\
-                \
-                **작성 위치:** 에셋 카탈로그에서 하는 작업이라 코드는 아직 그대로입니다.
+                이 단계에서는 포스터 파일을 Xcode 프로젝트 폴더에 다시 추가하는 것이 아닙니다. 이미 준비한 이미지 파일을 `AR Resources` 화면 안으로 드래그하면 됩니다.
 
                 @Image(source: "Movie Poster Example.png", alt: "AR Resources 안에 등록할 Movie Poster Example.png 실습 이미지")
             }
@@ -225,20 +220,18 @@
                 \
                 세로 크기는 이미지 비율에 따라 계산됩니다. 제공 포스터는 세로형으로, 가로 0.21m일 때 세로는 0.315m입니다. 모니터에서 이미지를 확대·축소했다면 가로를 다시 재세요.
 
-                @Image(source: "xc-cat-reference-actual.png", alt: "실제 Xcode에서 Movie Poster Example 참조 이미지의 가로 0.21m, 세로 0.315m와 Units Meters를 확인하는 화면")
+                @Image(source: "xc-reference-size-focus.svg", alt: "실제 Xcode에서 Movie Poster Example 참조 이미지의 가로 0.21m, 세로 0.315m와 Units Meters를 확인하는 화면")
             }
 
             @Step {
                 이제 `ARViewContainer.swift`를 엽니다.
 
+                **작성 위치:** `makeUIView` 함수 안, `let arView = ARView(frame: .zero)`와 `return arView` 사이입니다. 추적 설정 코드는 이 두 줄 사이에 추가합니다. Coordinator와 도우미 함수는 이후 안내된 별도 위치에 작성합니다.\
+                \
                 • 맨 위에 `import ARKit`을 추가합니다.\
-                • `makeUIView` 안 `let arView` 줄 아래에 기기 지원 여부를 확인하는 `guard` 블록을 넣습니다.\
+                • `makeUIView` 안 `let arView` 줄 아래에 기기 지원 여부를 확인하는 `guard` 블록을 넣습니다. 이미지 추적을 지원하지 않는 기기에서는 인식 설정을 진행하지 않고 함수를 종료합니다.\
                 \
-                이미지 추적을 지원하지 않는 기기에서는 인식 설정을 진행하지 않고 함수를 종료합니다.\
-                \
-                **참고:** `guard`는 먼저 조건을 확인하는 문법입니다. 이 코드에서는 지원 여부가 `false`이면 `else` 안의 로그를 출력하고 `return arView`로 함수를 끝냅니다.\
-                \
-                **작성 위치:** `makeUIView` 함수 안, `let arView = ARView(frame: .zero)`와 `return arView` 사이입니다. 추적 설정 코드는 이 두 줄 사이에 추가합니다. Coordinator와 도우미 함수는 이후 안내된 별도 위치에 작성합니다.
+                **참고:** `guard`는 먼저 조건을 확인하는 문법입니다. 이 코드에서는 지원 여부가 `false`이면 `else` 안의 로그를 출력하고 `return arView`로 함수를 끝냅니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s2-3.swift", previousFile: "av-s1-3.swift") {
                     @Image(source: "learn-device-support.svg", alt: "isSupported가 false이면 종료하고 true이면 이미지 설정으로 진행하는 분기")
@@ -248,10 +241,10 @@
             @Step {
                 바로 아래에 `AR Resources` 그룹에서 참조 이미지를 읽어오는 `guard` 블록을 추가합니다.
 
-                • `ARReferenceImage.referenceImages(inGroupNamed:bundle:)`는 에셋 카탈로그의 해당 그룹에 든 포스터들을 한 묶음으로 돌려줍니다.\
-                • 읽기에 실패하면 `nil`이 되고, 그때는 로그를 남기고 함수를 끝냅니다. 인식이 시작되지 않으면 그룹 이름과 그룹 안의 이미지 등록 상태를 확인합니다.\
+                **작성 위치:** 방금 넣은 기기 지원 `guard` 블록의 닫는 `}` 다음 줄입니다. `inGroupNamed`의 문자열은 방금 만든 `AR Resources` 그룹 이름과 정확히 같아야 합니다.\
                 \
-                **작성 위치:** 방금 넣은 기기 지원 `guard` 블록의 닫는 `}` 다음 줄입니다. `inGroupNamed`의 문자열은 방금 만든 `AR Resources` 그룹 이름과 정확히 같아야 합니다.
+                • `ARReferenceImage.referenceImages(inGroupNamed:bundle:)`는 에셋 카탈로그의 해당 그룹에 든 포스터들을 한 묶음으로 돌려줍니다.\
+                • 읽기에 실패하면 `nil`이 되고, 그때는 로그를 남기고 함수를 끝냅니다. 인식이 시작되지 않으면 그룹 이름과 그룹 안의 이미지 등록 상태를 확인합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s2-4.swift", previousFile: "av-s2-3.swift") {
                     @Image(source: "learn-reference-load.svg", alt: "AR Resources 그룹 이름과 코드 문자열을 맞춰 참조 이미지 묶음을 읽는 과정")
@@ -261,10 +254,10 @@
             @Step {
                 읽어온 참조 이미지를 실제 "추적 설정"에 연결합니다.
 
-                • `ARImageTrackingConfiguration()`은 "카메라로 특정 2D 이미지를 찾아 계속 따라가겠다"는 ARKit 설정 객체입니다.\
-                • `configuration.trackingImages`에 방금 읽은 포스터 묶음을 넣어 무엇을 찾을지 알려줍니다.\
+                **작성 위치:** 참조 이미지를 읽는 `guard` 블록이 끝난 다음 줄, 여전히 `makeUIView` 함수 안입니다.\
                 \
-                **작성 위치:** 참조 이미지를 읽는 `guard` 블록이 끝난 다음 줄, 여전히 `makeUIView` 함수 안입니다.
+                • `ARImageTrackingConfiguration()`은 "카메라로 특정 2D 이미지를 찾아 계속 따라가겠다"는 ARKit 설정 객체입니다.\
+                • `configuration.trackingImages`에 방금 읽은 포스터 묶음을 넣어 무엇을 찾을지 알려줍니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s2-5.swift", previousFile: "av-s2-4.swift") {
                     @Image(source: "learn-tracking-config.svg", alt: "읽어온 referenceImages를 trackingImages에 넣어 찾을 대상을 지정하는 과정")
@@ -274,12 +267,10 @@
             @Step {
                 `configuration.maximumNumberOfTrackedImages = 1`을 한 줄 더합니다.
 
+                **작성 위치:** `configuration.trackingImages = referenceImages` 바로 다음 줄입니다.\
+                \
                 • 동시에 추적할 포스터 수를 하나로 제한하는 설정입니다.\
-                • 여러 장을 동시에 추적하면 성능이 떨어지고, 이 앱은 포스터 한 장 안에 포털을 여는 게 목적이라 1로 충분합니다.\
-                \
-                여기까지는 추적 설정을 준비한 상태입니다. ⌘B로 빌드할 수 있지만 이 설정으로 인식을 시작하는 코드는 다음 섹션에서 추가합니다.\
-                \
-                **작성 위치:** `configuration.trackingImages = referenceImages` 바로 다음 줄입니다.
+                • 여러 장을 동시에 추적하면 성능이 떨어지고, 이 앱은 포스터 한 장 안에 포털을 여는 게 목적이라 1로 충분합니다. 여기까지는 추적 설정을 준비한 상태입니다. ⌘B로 빌드할 수 있지만 이 설정으로 인식을 시작하는 코드는 다음 섹션에서 추가합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s2-6.swift", previousFile: "av-s2-5.swift") {
                     @Image(source: "learn-tracking-limit.svg", alt: "등록한 이미지 목록과 동시에 추적하는 수의 상한 1을 구분한 비교")
@@ -301,14 +292,14 @@
             @Step {
                 `ARViewContainer.swift`에서 두 곳을 고칩니다.
 
+                **작성 위치:** `makeCoordinator()`는 구조체 맨 위에, `Coordinator` 클래스는 구조체 맨 아래에 넣습니다.\
+                \
                 **1)** `struct ARViewContainer` 여는 중괄호 바로 다음에 `makeCoordinator()`를 추가합니다. SwiftUI가 이 뷰를 만들 때 `Coordinator`도 함께 만들어 줍니다.\
                 **2)** `updateUIView` 아래, 구조체의 닫는 `}` 앞에 `Coordinator` 클래스를 선언하고 `weak var arView` 프로퍼티를 넣습니다.\
                 • `ARSessionDelegate`는 "세션 이벤트를 받겠다"는 약속(프로토콜)입니다.\
                 • `weak`는 Coordinator가 화면을 소유하지 않고 참조하게 합니다. 화면이 해제되면 이 값은 `nil`이 됩니다.\
                 \
-                **참고:** 여기서는 Coordinator가 인식 알림을 받고, `arView`를 통해 장면에 콘텐츠를 추가한다는 관계를 확인합니다.\
-                \
-                **작성 위치:** `makeCoordinator()`는 구조체 맨 위에, `Coordinator` 클래스는 구조체 맨 아래에 넣습니다.
+                **참고:** 여기서는 Coordinator가 인식 알림을 받고, `arView`를 통해 장면에 콘텐츠를 추가한다는 관계를 확인합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s3-1.swift", previousFile: "av-s2-6.swift") {
                     @Image(source: "learn-coordinator.svg", alt: "Coordinator 생성, delegate 역할 선언, 화면 참조 자리의 역할")
@@ -318,12 +309,10 @@
             @Step {
                 `makeUIView` 안 `let arView` 줄 바로 아래에 두 줄을 넣습니다.
 
+                **작성 위치:** `makeUIView` 함수 안, `let arView = ARView(frame: .zero)` 다음 줄입니다.\
+                \
                 • `context.coordinator`로 방금 만들어진 Coordinator를 꺼냅니다.\
-                • 그 Coordinator에게 지금 만든 `arView`를 넘겨 줍니다.\
-                \
-                이렇게 해 두면 나중에 포스터가 인식됐을 때 Coordinator가 이 `arView`의 3D 장면에 포털을 추가할 수 있습니다.\
-                \
-                **작성 위치:** `makeUIView` 함수 안, `let arView = ARView(frame: .zero)` 다음 줄입니다.
+                • 그 Coordinator에게 지금 만든 `arView`를 넘겨 줍니다. 이렇게 해 두면 나중에 포스터가 인식됐을 때 Coordinator가 이 `arView`의 3D 장면에 포털을 추가할 수 있습니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s3-2.swift", previousFile: "av-s3-1.swift") {
                     @Image(source: "learn-view-reference.svg", alt: "같은 ARView를 Coordinator에 전달해 나중에 그 장면에 포털을 추가하는 관계")
@@ -333,9 +322,9 @@
             @Step {
                 `configuration` 설정이 끝난 아래에 `arView.session.delegate = coordinator`를 추가합니다.
 
-                세션 이벤트를 받을 객체로 Coordinator를 지정하는 코드입니다. 세션을 실행하기 전에 delegate를 먼저 연결해야, 실행 직후 바로 발견되는 첫 포스터 알림도 놓치지 않습니다.\
+                **작성 위치:** `configuration.maximumNumberOfTrackedImages = 1` 다음 줄, `return arView` 위입니다.\
                 \
-                **작성 위치:** `configuration.maximumNumberOfTrackedImages = 1` 다음 줄, `return arView` 위입니다.
+                세션 이벤트를 받을 객체로 Coordinator를 지정하는 코드입니다. 세션을 실행하기 전에 delegate를 먼저 연결해야, 실행 직후 바로 발견되는 첫 포스터 알림도 놓치지 않습니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s3-3.swift", previousFile: "av-s3-2.swift") {
                     @Image(source: "learn-session-start.svg", alt: "run 호출 전에 delegate로 알림 받을 객체를 연결하는 순서")
@@ -345,15 +334,15 @@
             @Step {
                 delegate 연결 바로 아래에 `arView.session.run(configuration, options: [.resetTracking, .removeExistingAnchors])`를 추가하면 세션이 실제로 돌기 시작합니다.
 
+                **작성 위치:** `arView.session.delegate = coordinator` 다음 줄입니다.\
+                \
                 • `configuration`은 2번 섹션에서 만든 그 설정입니다.\
                 • `resetTracking`은 이전 추적 상태를 지웁니다.\
                 • `removeExistingAnchors`는 이전 세션에서 추가한 앵커를 제거합니다.\
                 \
                 지금 `makeUIView` 안 순서는 다음과 같습니다: `arView 생성 → Coordinator 연결 → 추적 설정 → delegate 연결 → 세션 실행 → return`.\
                 \
-                **확인:** `arView.session.run(...)`은 delegate를 연결한 줄 **뒤**에 있어야 합니다. ⌘B로 빌드한 뒤 실제 기기에서 실행하면 카메라 영상이 보여야 합니다. 아직 인식 알림을 처리하는 함수가 없으므로 포털이나 인식 로그는 다음 섹션에서 확인합니다.\
-                \
-                **작성 위치:** `arView.session.delegate = coordinator` 다음 줄입니다.
+                **확인:** `arView.session.run(...)`은 delegate를 연결한 줄 **뒤**에 있어야 합니다. ⌘B로 빌드한 뒤 실제 기기에서 실행하면 카메라 영상이 보여야 합니다. 아직 인식 알림을 처리하는 함수가 없으므로 포털이나 인식 로그는 다음 섹션에서 확인합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s3-4.swift", previousFile: "av-s3-3.swift") {
                     @Image(source: "learn-session-start.svg", alt: "delegate 연결 뒤 세션을 실행하고 포스터 발견 알림을 받는 순서")
@@ -376,11 +365,9 @@
             @Step {
                 `Coordinator` 클래스 안에 `session(_:didAdd:)` 함수를 추가합니다. 함수 안은 아직 비워 둡니다.
 
-                이 함수는 우리가 직접 부르지 않고, ARKit이 새 앵커를 발견할 때마다 자동으로 호출해 줍니다. `anchors`에는 이번에 발견된 앵커들이 배열로 들어옵니다.\
+                **작성 위치:** `Coordinator` 클래스 안, `weak var arView` 프로퍼티 아래입니다.\
                 \
-                다음 단계에서 이 함수 안에 반복문을 추가합니다.\
-                \
-                **작성 위치:** `Coordinator` 클래스 안, `weak var arView` 프로퍼티 아래입니다.
+                이 함수는 우리가 직접 부르지 않고, ARKit이 새 앵커를 발견할 때마다 자동으로 호출해 줍니다. `anchors`에는 이번에 발견된 앵커들이 배열로 들어옵니다. 다음 단계에서 이 함수 안에 반복문을 추가합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s4-1.swift", previousFile: "av-s3-4.swift") {
                     @Image(source: "learn-anchor-callback.svg", alt: "새 이미지 앵커를 발견한 ARKit이 Coordinator의 didAdd에 배열을 전달하는 과정")
@@ -390,13 +377,11 @@
             @Step {
                 함수 중괄호 안에 `for anchor in anchors` 반복문을 넣고, 그 안에 `guard let imageAnchor = anchor as? ARImageAnchor else { continue }`를 씁니다.
 
+                **작성 위치:** `session(_:didAdd:)` 함수의 여는 `{`와 닫는 `}` 사이입니다.\
+                \
                 • `anchors`에는 여러 종류의 앵커가 섞여 올 수 있습니다.\
                 • `as? ARImageAnchor`는 "이 앵커가 이미지 앵커면 꺼내고 아니면 `nil`"이라는 뜻입니다.\
-                • `nil`이면 `continue`로 다음 앵커를 봅니다.\
-                \
-                이후 포털 생성 코드에는 이미지 앵커만 전달됩니다.\
-                \
-                **작성 위치:** `session(_:didAdd:)` 함수의 여는 `{`와 닫는 `}` 사이입니다.
+                • `nil`이면 `continue`로 다음 앵커를 봅니다. 이후 포털 생성 코드에는 이미지 앵커만 전달됩니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s4-2.swift", previousFile: "av-s4-1.swift") {
                     @Image(source: "learn-anchor-filter.svg", alt: "이미지 앵커이면 통과하고 아니라면 continue로 다음 항목을 확인하는 흐름")
@@ -406,11 +391,11 @@
             @Step {
                 `guard` 줄 아래에 코드 패널의 `print` 줄을 추가합니다. 문자열 안의 `\(imageAnchor.referenceImage.name ?? "이름 없음")`까지 포함해 복사하세요.
 
+                **작성 위치:** `guard let imageAnchor …` 다음 줄, 여전히 반복문 안입니다.\
+                \
                 `imageAnchor.referenceImage.name`은 에셋 카탈로그에 등록한 포스터 리소스의 이름입니다.\
                 \
-                아직 3D 물체는 표시하지 않습니다. 실제 기기에서 포스터를 비췄을 때 `포스터 인식 완료: Movie Poster Example`이 출력되면 이미지 인식과 알림 전달까지 동작한 것입니다. Xcode의 **View → Debug Area → Show Debug Area**에서 콘솔을 열어 확인합니다.\
-                \
-                **작성 위치:** `guard let imageAnchor …` 다음 줄, 여전히 반복문 안입니다.
+                아직 3D 물체는 표시하지 않습니다. 실제 기기에서 포스터를 비췄을 때 `포스터 인식 완료: Movie Poster Example`이 출력되면 이미지 인식과 알림 전달까지 동작한 것입니다. Xcode의 **View → Debug Area → Show Debug Area**에서 콘솔을 열어 확인합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s4-3.swift", previousFile: "av-s4-2.swift")
             }
@@ -428,14 +413,14 @@
             @Step {
                 인식 로그 아래에 `if createPortal(on: imageAnchor) { portalWasAdded = true }`를 넣고, 그 `if` 블록 다음 줄에 `break`를 추가합니다.
 
+                **작성 위치:** 호출 코드는 인식 로그 아래의 반복문 안, 임시 함수는 `session(_:didAdd:)`가 끝난 다음이면서 `Coordinator`의 닫는 중괄호 앞입니다.\
+                \
                 • 포털 생성이 성공하면 `portalWasAdded`를 `true`로 바꿔 중복 생성을 막습니다.\
                 • `break`는 첫 이미지 앵커를 처리한 뒤 반복문을 끝냅니다.\
                 \
                 같은 단계에서 `Coordinator` 안에 `createPortal(on:)`의 임시 함수도 추가합니다. 아직 포털을 만들지 않았으므로 `false`를 반환합니다. 다음 섹션에서 이 함수의 내용을 채웁니다.\
                 \
-                **확인:** ⌘B로 빌드할 수 있어야 합니다. 포스터를 비추면 인식 로그만 나오고 포털은 아직 보이지 않습니다. `Cannot find 'createPortal' in scope`가 나오면 코드 패널 아래쪽의 임시 함수까지 복사했는지 확인하세요.\
-                \
-                **작성 위치:** 호출 코드는 인식 로그 아래의 반복문 안, 임시 함수는 `session(_:didAdd:)`가 끝난 다음이면서 `Coordinator`의 닫는 중괄호 앞입니다.
+                **확인:** ⌘B로 빌드할 수 있어야 합니다. 포스터를 비추면 인식 로그만 나오고 포털은 아직 보이지 않습니다. `Cannot find 'createPortal' in scope`가 나오면 코드 패널 아래쪽의 임시 함수까지 복사했는지 확인하세요.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s4-5.swift", previousFile: "av-s4-4.swift") {
                     @Image(source: "learn-create-once.svg", alt: "createPortal이 성공했을 때에만 true로 바꾸고 이후 중복 생성을 막는 흐름")
@@ -455,18 +440,14 @@
             @Step {
                 앞 섹션에서 `Coordinator` 안에 만든 임시 `createPortal(on:)` 함수의 내용을 아래 코드로 교체합니다. 같은 이름의 함수를 하나 더 추가하지 않습니다.
 
-                반환값 `Bool`은 "포털을 성공적으로 만들었는가"를 뜻합니다(4번 섹션의 `if createPortal(...)`이 이 값을 봅니다).\
+                **작성 위치:** `session(_:didAdd:)` 함수의 닫는 `}` 다음, 아직 `Coordinator` 클래스 안입니다.\
                 \
-                함수 안에서는:\
+                반환값 `Bool`은 "포털을 성공적으로 만들었는가"를 뜻합니다(4번 섹션의 `if createPortal(...)`이 이 값을 봅니다). 함수 안에서는:\
                 \
                 **1)** `guard let arView`로 `arView`가 살아 있는지 확인합니다.\
                 **2)** `AnchorEntity(anchor: imageAnchor)`로 포스터를 따라다니는 부모 Entity를 만듭니다.\
                 **3)** `arView.scene.addAnchor(...)`로 장면에 등록합니다.\
-                **4)** `return true`로 끝냅니다.\
-                \
-                다음 단계들에서 이 함수 안에 벽과 영상을 채웁니다.\
-                \
-                **작성 위치:** `session(_:didAdd:)` 함수의 닫는 `}` 다음, 아직 `Coordinator` 클래스 안입니다.
+                **4)** `return true`로 끝냅니다. 다음 단계들에서 이 함수 안에 벽과 영상을 채웁니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-1.swift", previousFile: "av-s4-5.swift") {
                     @Image(source: "05-portal-anchor.svg", alt: "포스터를 따라가는 AnchorEntity를 만드는 코드")
@@ -476,12 +457,10 @@
             @Step {
                 `createPortal` 함수 안에서 포스터의 실제 크기를 읽는 코드를 추가합니다.
 
+                **작성 위치:** `guard let arView else { return false }` 아래이면서 `let anchorEntity = AnchorEntity(anchor: imageAnchor)` 위입니다.\
+                \
                 • `imageAnchor.referenceImage.physicalSize`는 2번 섹션의 인스펙터에 입력한 그 크기(미터 단위)입니다.\
-                • `Float(...)`로 형을 바꾸는 이유는 여기서 사용할 RealityKit의 좌표와 크기 값이 `Float`이기 때문입니다.\
-                \
-                이 `width`, `height`로 다음 단계에서 포털 벽의 크기를 정합니다.\
-                \
-                **작성 위치:** `guard let arView else { return false }` 아래이면서 `let anchorEntity = AnchorEntity(anchor: imageAnchor)` 위입니다.
+                • `Float(...)`로 형을 바꾸는 이유는 여기서 사용할 RealityKit의 좌표와 크기 값이 `Float`이기 때문입니다. 이 `width`, `height`로 다음 단계에서 포털 벽의 크기를 정합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-2.swift", previousFile: "av-s5-1.swift") {
                     @Image(source: "05-portal-anchor.svg", alt: "참조 이미지의 실제 크기를 읽는 코드")
@@ -491,16 +470,14 @@
             @Step {
                 포털의 깊이와 벌어짐, 벽을 그릴 좌표들을 미리 숫자로 계산합니다.
 
-                • `depth`는 포스터 안쪽으로 얼마나 들어갈지입니다.\
-                • `flare`는 관람자 쪽(앞)으로 얼마나 벌어질지입니다.\
+                **작성 위치:** `depth`는 `let height` 아래에, `flare`와 모서리 계산 변수들은 `let anchorEntity` 아래에 넣습니다. 모두 `createPortal` 함수 안이며, 벽을 만드는 코드보다 앞에 있어야 합니다.\
                 \
-                이미지 앵커 기준으로 포스터 면은 x축(가로)·z축(세로)이고 y축이 앞뒤 깊이 방향입니다.\
+                • `depth`는 포스터 안쪽으로 얼마나 들어갈지입니다.\
+                • `flare`는 관람자 쪽(앞)으로 얼마나 벌어질지입니다. 이미지 앵커 기준으로 포스터 면은 x축(가로)·z축(세로)이고 y축이 앞뒤 깊이 방향입니다.\
                 \
                 • 뒤쪽 벽 모서리는 `y = -depth`(안쪽)에 둡니다.\
                 • 앞쪽은 `y = 0`(포스터 면)에 둡니다.\
-                • 앞쪽 절반 너비·높이는 `flare`만큼 크게 잡아 사다리꼴로 벌어지게 합니다.\
-                \
-                **작성 위치:** `depth`는 `let height` 아래에, `flare`와 모서리 계산 변수들은 `let anchorEntity` 아래에 넣습니다. 모두 `createPortal` 함수 안이며, 벽을 만드는 코드보다 앞에 있어야 합니다.
+                • 앞쪽 절반 너비·높이는 `flare`만큼 크게 잡아 사다리꼴로 벌어지게 합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-3.swift", previousFile: "av-s5-2.swift") {
                     @Image(source: "05-depth.svg", alt: "포털의 깊이와 벽 좌표를 계산하는 코드")
@@ -510,9 +487,9 @@
             @Step {
                 벽에 입힐 검은색 재질을 만듭니다. `SimpleMaterial(color: .black, isMetallic: false)`은 검은색의 비금속 재질입니다.
 
-                검은 벽 네 장으로 어두운 터널 모양을 만듭니다. 가운데 영상 주변에 남는 영역은 7번 섹션에서 검은 배경으로 가립니다.\
+                **작성 위치:** `let anchorEntity` 다음 줄이면서 `let flare` 위에 넣습니다. 코드 패널의 `frameMaterial` 위치를 확인하세요.\
                 \
-                **작성 위치:** `let anchorEntity` 다음 줄이면서 `let flare` 위에 넣습니다. 코드 패널의 `frameMaterial` 위치를 확인하세요.
+                검은 벽 네 장으로 어두운 터널 모양을 만듭니다. 가운데 영상 주변에 남는 영역은 7번 섹션에서 검은 배경으로 가립니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-4.swift", previousFile: "av-s5-3.swift") {
                     @Image(source: "05-depth.svg", alt: "검은 벽 재질을 만드는 코드")
@@ -522,12 +499,10 @@
             @Step {
                 포털 벽 4장을 만들기 전에, 사각형 한 장을 그려 주는 도우미 함수 `makePanel(corners:material:)`을 먼저 추가합니다.
 
+                **작성 위치:** `createPortal` 함수가 끝난 뒤, `Coordinator` 클래스 안에 넣습니다.\
+                \
                 • 네 꼭짓점(모서리) 좌표를 넘겨받아, 그 네 점을 잇는 평평한 사각형 하나를 만듭니다.\
-                • `MeshDescriptor`로 꼭짓점을 직접 지정하고, 앞면·뒷면에 모두 삼각형을 그려서 어느 방향에서 봐도 사각형이 보이게 합니다.\
-                \
-                아직 이 함수를 호출하는 코드는 없습니다. 다음 단계에서 이 함수를 네 번 불러 벽 4장을 만듭니다.\
-                \
-                **작성 위치:** `createPortal` 함수가 끝난 뒤, `Coordinator` 클래스 안에 넣습니다.
+                • `MeshDescriptor`로 꼭짓점을 직접 지정하고, 앞면·뒷면에 모두 삼각형을 그려서 어느 방향에서 봐도 사각형이 보이게 합니다. 아직 이 함수를 호출하는 코드는 없습니다. 다음 단계에서 이 함수를 네 번 불러 벽 4장을 만듭니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-4b.swift", previousFile: "av-s5-4.swift") {
                     @Image(source: "05-depth.svg", alt: "사각형 패널 하나를 만드는 makePanel 도우미 함수")
@@ -537,10 +512,10 @@
             @Step {
                 이제 방금 만든 `makePanel` 함수를 네 번 호출해 왼쪽·오른쪽·위·아래 벽을 만듭니다.
 
-                • 네 벽 모두 만드는 방식은 같습니다: 뒤쪽 두 모서리(안쪽)와 앞쪽 두 모서리(포스터 면)를 이어 사각형 한 장을 만듭니다.\
-                • 각 벽에 사용하는 꼭짓점과 부호가 다르므로 왼쪽·오른쪽·위·아래 좌표를 구분해 입력합니다.\
+                **작성 위치:** 네 개의 `let …Frame = makePanel(...)` 호출은 `let frontHalfHeight` 아래에 넣습니다. 재질과 모서리 좌표가 모두 선언된 다음이어야 합니다.\
                 \
-                **작성 위치:** 네 개의 `let …Frame = makePanel(...)` 호출은 `let frontHalfHeight` 아래에 넣습니다. 재질과 모서리 좌표가 모두 선언된 다음이어야 합니다.
+                • 네 벽 모두 만드는 방식은 같습니다: 뒤쪽 두 모서리(안쪽)와 앞쪽 두 모서리(포스터 면)를 이어 사각형 한 장을 만듭니다.\
+                • 각 벽에 사용하는 꼭짓점과 부호가 다르므로 왼쪽·오른쪽·위·아래 좌표를 구분해 입력합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s5-5.swift", previousFile: "av-s5-4b.swift") {
                     @Image(source: "05-depth.svg", alt: "makePanel을 네 번 호출해 벽 4장을 만드는 코드")
@@ -550,9 +525,9 @@
             @Step {
                 만든 네 벽을 `anchorEntity.addChild(leftFrame)`처럼 네 줄로 앵커의 자식에 붙입니다.
 
-                이제 빌드하고 기기에서 포스터를 비추면 포스터 안쪽으로 들어가는 검은 사다리꼴 터널이 보입니다. 이 단계에서는 영상 없이 검은 벽 네 장만 표시됩니다.\
-                \
                 **작성 위치:** 네 벽 생성 코드 뒤, `arView.scene.addAnchor(anchorEntity)` 위입니다.\
+                \
+                이제 빌드하고 기기에서 포스터를 비추면 포스터 안쪽으로 들어가는 검은 사다리꼴 터널이 보입니다. 이 단계에서는 영상 없이 검은 벽 네 장만 표시됩니다.\
                 \
                 **확인:** 포스터를 인식했는데 검은 사다리꼴이 보이지 않으면 `arView.scene.addAnchor(anchorEntity)`가 남아 있는지, 네 `addChild` 줄의 이름이 네 프레임 변수 이름과 같은지 확인하세요. 시뮬레이터에서는 이 결과를 확인할 수 없습니다.
 
@@ -575,14 +550,12 @@
             @Step {
                 `ARViewContainer.swift` 맨 위에 `import AVFoundation`을 추가하고, `createPortal` 함수 앞부분(`guard let arView` 다음)에 앱 번들에서 영상 파일을 찾는 코드를 넣습니다.
 
+                **작성 위치:** `createPortal` 함수 안 맨 앞부분입니다.\
+                \
                 • `Bundle.main.url(forResource:withExtension:)`은 앱에 포함된 파일의 위치를 돌려줍니다.\
                 • `nil`이면 앱 안에서 파일을 찾지 못한 것입니다. 파일 이름과 확장자가 코드와 같은지, 영상 파일의 **Target Membership**에 앱 타깃이 선택됐는지 확인합니다. 파일을 찾지 못하면 로그를 남기고 `return false`로 포털 생성을 중단합니다.\
                 \
-                **파일 이름 확인:** 제공 파일에는 `forResource: "Cat-Box"`, `withExtension: "mp4"`를 사용합니다. 다른 파일인 `예고편.mp4`를 추가했다면 `forResource: "예고편"`, `withExtension: "mp4"`로 바꿉니다.\
-                \
-                이름에는 확장자를 넣지 않습니다. 뒤 단계의 전체 코드를 복사할 때도 이 두 값을 본인 파일에 맞게 유지하세요.\
-                \
-                **작성 위치:** `createPortal` 함수 안 맨 앞부분입니다.
+                **파일 이름 확인:** 제공 파일에는 `forResource: "Cat-Box"`, `withExtension: "mp4"`를 사용합니다. 다른 파일인 `예고편.mp4`를 추가했다면 `forResource: "예고편"`, `withExtension: "mp4"`로 바꿉니다. 이름에는 확장자를 넣지 않습니다. 뒤 단계의 전체 코드를 복사할 때도 이 두 값을 본인 파일에 맞게 유지하세요.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s6-1.swift", previousFile: "av-s5-6.swift")
             }
@@ -590,11 +563,9 @@
             @Step {
                 `Coordinator`에 `private var player: AVPlayer?` 프로퍼티를 추가하고, `createPortal` 안 벽 코드 아래에 `let avPlayer = AVPlayer(url: videoURL)`와 `VideoMaterial`을 만듭니다.
 
-                포털을 만든 뒤에도 같은 플레이어에 접근할 수 있도록 `Coordinator`에 보관할 자리를 만듭니다. 여기서는 자리를 선언하고, 이 섹션 마지막 단계에서 `player = avPlayer`로 플레이어를 저장합니다.\
+                **작성 위치:** `private var player`는 `Coordinator`의 `portalWasAdded` 아래에 넣습니다. `let avPlayer`와 `let videoMaterial`은 `createPortal` 안의 `bottomFrame` 생성 코드 뒤, 네 벽의 `addChild` 호출보다 앞에 넣습니다.\
                 \
-                `VideoMaterial(avPlayer:)`은 플레이어의 영상을 3D 표면에 표시할 재질을 만듭니다.\
-                \
-                **작성 위치:** `private var player`는 `Coordinator`의 `portalWasAdded` 아래에 넣습니다. `let avPlayer`와 `let videoMaterial`은 `createPortal` 안의 `bottomFrame` 생성 코드 뒤, 네 벽의 `addChild` 호출보다 앞에 넣습니다.
+                포털을 만든 뒤에도 같은 플레이어에 접근할 수 있도록 `Coordinator`에 보관할 자리를 만듭니다. 여기서는 자리를 선언하고, 이 섹션 마지막 단계에서 `player = avPlayer`로 플레이어를 저장합니다. `VideoMaterial(avPlayer:)`은 플레이어의 영상을 3D 표면에 표시할 재질을 만듭니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s6-2.swift", previousFile: "av-s6-1.swift")
             }
@@ -602,13 +573,13 @@
             @Step {
                 영상의 원본 가로세로 비율을 구합니다.
 
+                **작성 위치:** `VideoMaterial`을 만든 다음 줄에 비율 변수들을, `videoAspectRatio(for:)` 함수는 `Coordinator` 클래스 안 맨 아래(`makePanel` 근처)에 넣습니다.\
+                \
                 • `videoAspectRatio(for:)` 도우미 함수를 호출합니다.\
                 • 포스터 비율(`width / height`)과 비교할 값을 준비합니다.\
                 • 화면 크기를 담을 `screenWidth`·`screenHeight`도 여기서 선언만 해 둡니다.\
                 \
-                `videoAspectRatio(for:)` 함수도 이 단계에서 함께 추가하는데, `AVURLAsset`에서 영상 트랙을 읽고 `preferredTransform`까지 반영해야 세로로 촬영된 영상도 비율이 맞습니다.\
-                \
-                **작성 위치:** `VideoMaterial`을 만든 다음 줄에 비율 변수들을, `videoAspectRatio(for:)` 함수는 `Coordinator` 클래스 안 맨 아래(`makePanel` 근처)에 넣습니다.
+                `videoAspectRatio(for:)` 함수도 이 단계에서 함께 추가하는데, `AVURLAsset`에서 영상 트랙을 읽고 `preferredTransform`까지 반영해야 세로로 촬영된 영상도 비율이 맞습니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s6-3.swift", previousFile: "av-s6-2.swift") {
                     @Image(source: "07-aspect-fit.svg", alt: "영상 원본 비율을 계산하는 코드")
@@ -618,14 +589,14 @@
             @Step {
                 이제 `if / else`로 실제 화면 크기를 정합니다.
 
+                **작성 위치:** `let screenWidth: Float` / `let screenHeight: Float` 선언 바로 아래, `createPortal` 함수 안입니다.\
+                \
                 • 영상이 포스터보다 가로로 더 넓으면 가로를 포스터에 맞추고 세로를 줄입니다.\
                 • 그 반대면 세로를 맞추고 가로를 줄입니다.\
                 \
                 이렇게 계산한 화면은 영상 비율을 유지하면서 포스터 영역 안에 들어갑니다. 이 단계에서는 남는 공간에 실제 포스터가 보일 수 있습니다. 다음 섹션에서 검은 배경을 추가합니다.\
                 \
-                **문제가 있다면:** 세로 영상의 비율이 이상하면 영상 트랙의 `preferredTransform`을 반영하는 `videoAspectRatio(for:)` 도우미 함수까지 함께 추가했는지 확인하세요.\
-                \
-                **작성 위치:** `let screenWidth: Float` / `let screenHeight: Float` 선언 바로 아래, `createPortal` 함수 안입니다.
+                **문제가 있다면:** 세로 영상의 비율이 이상하면 영상 트랙의 `preferredTransform`을 반영하는 `videoAspectRatio(for:)` 도우미 함수까지 함께 추가했는지 확인하세요.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s6-4.swift", previousFile: "av-s6-3.swift") {
                     @Image(source: "07-aspect-fit.svg", alt: "비율을 유지하며 화면 크기를 정하는 if/else")
@@ -635,13 +606,11 @@
             @Step {
                 영상을 표시할 면을 만들기 전에, 도우미 함수 `makeVerticalVideoMesh(width:height:)`를 먼저 추가합니다.
 
+                **작성 위치:** `Coordinator` 클래스 안, `makePanel` 함수 다음에 넣습니다.\
+                \
                 • RealityKit의 기본 `Box`는 6면을 가진 상자라서, 영상을 입히면 천장·바닥 면까지 함께 보일 수 있습니다.\
                 • 이 함수는 상자 대신 네 꼭짓점을 잇는 납작한 면을 만듭니다. 포스터 앵커의 좌표에서는 x축이 가로, z축이 세로이므로 x-z 평면에 영상 화면을 그립니다.\
-                • 앞면·뒷면을 모두 만들어서, 카메라가 어느 쪽에 있어도 영상이 보이게 합니다.\
-                \
-                아직 이 함수를 호출하는 코드는 없습니다. 다음 단계에서 이 함수로 실제 영상 면을 만들어 붙입니다.\
-                \
-                **작성 위치:** `Coordinator` 클래스 안, `makePanel` 함수 다음에 넣습니다.
+                • 앞면·뒷면을 모두 만들어서, 카메라가 어느 쪽에 있어도 영상이 보이게 합니다. 아직 이 함수를 호출하는 코드는 없습니다. 다음 단계에서 이 함수로 실제 영상 면을 만들어 붙입니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s6-4b.swift", previousFile: "av-s6-4.swift")
             }
@@ -649,12 +618,12 @@
             @Step {
                 이제 방금 만든 함수로 실제 영상 면을 만들어 포털에 붙이고 재생을 시작합니다.
 
+                **작성 위치:** 영상 크기 `if/else` 아래에 `videoMesh`와 `videoEntity`를 만듭니다. `anchorEntity.addChild(videoEntity)`는 네 벽의 `addChild` 호출 뒤, `arView.scene.addAnchor(anchorEntity)` 위에 넣습니다.\
+                \
                 **1)** `makeVerticalVideoMesh(width:height:)`로 영상 크기에 맞는 면을 만듭니다.\
                 **2)** `ModelEntity`에 `videoMaterial`을 입혀 `anchorEntity`의 자식으로 추가합니다.\
                 **3)** 위치를 포털 가장 안쪽(`y = -depth + 0.003`)에 둡니다.\
                 **4)** `player = avPlayer`로 보관하고 `avPlayer.play()`로 재생을 시작합니다.\
-                \
-                **작성 위치:** 영상 크기 `if/else` 아래에 `videoMesh`와 `videoEntity`를 만듭니다. `anchorEntity.addChild(videoEntity)`는 네 벽의 `addChild` 호출 뒤, `arView.scene.addAnchor(anchorEntity)` 위에 넣습니다.\
                 \
                 `player = avPlayer`와 `avPlayer.play()`는 `addAnchor` 뒤, `return true` 앞입니다.
 
@@ -676,9 +645,9 @@
             @Step {
                 `createPortal` 안에 포스터 전체 크기(`width`, `height`)의 검은 배경용 Mesh를 추가합니다.
 
-                6번 섹션에서 만든 `makeVerticalVideoMesh` 함수를 그대로 재사용합니다. 이 배경은 포스터 전체를 덮습니다. 영상이 덮지 않는 부분에는 검은 배경이 보여 레터박스가 됩니다.\
+                **작성 위치:** `guard let videoMesh …` 블록이 끝난 뒤이면서 `let videoEntity` 위, `createPortal` 함수 안입니다.\
                 \
-                **작성 위치:** `guard let videoMesh …` 블록이 끝난 뒤이면서 `let videoEntity` 위, `createPortal` 함수 안입니다.
+                6번 섹션에서 만든 `makeVerticalVideoMesh` 함수를 그대로 재사용합니다. 이 배경은 포스터 전체를 덮습니다. 영상이 덮지 않는 부분에는 검은 배경이 보여 레터박스가 됩니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s7-1.swift", previousFile: "av-s6-5.swift") {
                     @Image(source: "07-aspect-fit.svg", alt: "포스터 전체 크기의 배경 Mesh를 만드는 코드")
@@ -698,9 +667,9 @@
             @Step {
                 배경 Entity의 위치를 포털 가장 안쪽으로 보냅니다: `backgroundEntity.position.y = -depth + 0.001`.
 
-                영상 면은 `-depth + 0.003`이었으므로 배경이 영상보다 2mm 뒤에 있게 됩니다. 두 면을 같은 위치에 놓으면 어느 면을 보여 줄지 구분하기 어려워 화면이 깜빡일 수 있습니다. 이를 z-파이팅이라고 합니다. 배경을 2mm 뒤로 옮겨 영상과 겹치지 않게 합니다.\
+                **작성 위치:** 배경 `ModelEntity`를 만든 다음 줄입니다.\
                 \
-                **작성 위치:** 배경 `ModelEntity`를 만든 다음 줄입니다.
+                영상 면은 `-depth + 0.003`이었으므로 배경이 영상보다 2mm 뒤에 있게 됩니다. 두 면을 같은 위치에 놓으면 어느 면을 보여 줄지 구분하기 어려워 화면이 깜빡일 수 있습니다. 이를 z-파이팅이라고 합니다. 배경을 2mm 뒤로 옮겨 영상과 겹치지 않게 합니다.
 
                 @Code(name: "ARViewContainer.swift", file: "av-s7-3.swift", previousFile: "av-s7-2.swift") {
                     @Image(source: "07-layer-order.svg", alt: "배경을 영상보다 살짝 뒤로 보내는 코드")
@@ -710,6 +679,8 @@
             @Step {
                 마지막으로 `anchorEntity.addChild(backgroundEntity)`를 영상 면을 붙이는 줄 앞에 넣습니다. 이 한 줄로 `ARViewContainer.swift`가 완성됩니다.
 
+                **작성 위치:** `anchorEntity.addChild(videoEntity)` 줄 바로 위입니다. 완성된 전체 파일을 아래에서 확인하세요.\
+                \
                 이제 포털은 다음 순서로 앵커에 붙어 있습니다:\
                 \
                 • 검은 벽 4장\
@@ -717,8 +688,6 @@
                 • 영상 면\
                 \
                 검은 배경은 `y = -depth + 0.001`, 영상은 `y = -depth + 0.003`에 있습니다. 화면에 보이는 앞뒤 순서는 `addChild` 호출 순서가 아니라 이 위치 값으로 정해집니다.\
-                \
-                **작성 위치:** `anchorEntity.addChild(videoEntity)` 줄 바로 위입니다. 완성된 전체 파일을 아래에서 확인하세요.\
                 \
                 **확인:** 영상이 검은 화면이면 `backgroundEntity`와 `videoEntity`의 위치가 뒤바뀌지 않았는지 확인하세요. 배경은 `-depth + 0.001`, 영상은 `-depth + 0.003`이어야 합니다.
 
@@ -744,9 +713,7 @@
                 \
                 **1)** 기기의 **설정 → 일반 → VPN 및 기기 관리**로 이동합니다.\
                 **2)** **개발자 앱** 항목에서 본인의 Apple ID를 찾아 탭하고 **신뢰**를 누릅니다.\
-                **3)** 다시 Xcode에서 ▶︎를 눌러 실행합니다.\
-                \
-                이 단계에서는 코드를 수정하지 않습니다.
+                **3)** 다시 Xcode에서 ▶︎를 눌러 실행합니다. 이 단계에서는 코드를 수정하지 않습니다.
 
                 @Image(source: "xc-run-destination.svg", alt: "Xcode 상단 실행 대상 메뉴에서 연결된 실제 iPhone을 선택하는 화면")
             }
@@ -757,18 +724,14 @@
                 2번 섹션에서 `AR Resources`에 등록한 바로 그 포스터(또는 본인이 준비한 포스터)를 준비합니다.\
                 \
                 • 포스터는 구겨지지 않게 평평한 곳에 둡니다.\
-                • 조명이 너무 어둡거나 반사가 심한 곳은 피합니다.\
-                \
-                등록한 포스터와 카메라에 비추는 포스터가 같은 이미지인지 확인합니다.
+                • 조명이 너무 어둡거나 반사가 심한 곳은 피합니다. 등록한 포스터와 카메라에 비추는 포스터가 같은 이미지인지 확인합니다.
 
             }
 
             @Step {
                 포스터의 네 모서리와 그림이 모두 화면에 들어오도록 카메라를 천천히 가져갑니다.
 
-                Xcode에서 **View → Debug Area → Show Debug Area**를 선택해 콘솔을 엽니다. 인식되면 `포스터 인식 완료: …` 로그가 출력됩니다.\
-                \
-                로그가 안 나오면 다음을 확인합니다:\
+                Xcode에서 **View → Debug Area → Show Debug Area**를 선택해 콘솔을 엽니다. 인식되면 `포스터 인식 완료: …` 로그가 출력됩니다. 로그가 안 나오면 다음을 확인합니다:\
                 \
                 • 포스터 전체가 화면에 보이는지\
                 • 조명이 충분한지\
@@ -783,18 +746,14 @@
             @Step {
                 `Movie Poster Example` 포스터를 인식하면 안쪽에 검은 포털이 열리고 `Cat-Box.mp4` 샘플 영상이 재생됩니다.
 
-                기기를 천천히 움직여 포털이 포스터의 위치·기울기를 따라오는지 확인합니다. 샘플 영상은 약 10초 뒤 끝나며 자동 반복하지 않습니다. 다시 처음부터 확인하려면 Xcode에서 ■로 앱을 멈추고 ▶︎로 재실행한 뒤 포스터를 비춥니다.\
-                \
-                문제가 있다면 증상별로 확인합니다:\
+                기기를 천천히 움직여 포털이 포스터의 위치·기울기를 따라오는지 확인합니다. 샘플 영상은 약 10초 뒤 끝나며 자동 반복하지 않습니다. 다시 처음부터 확인하려면 Xcode에서 ■로 앱을 멈추고 ▶︎로 재실행한 뒤 포스터를 비춥니다. 문제가 있다면 증상별로 확인합니다:\
                 \
                 • 제공한 고양이 영상은 오디오 트랙이 없어 소리가 나지 않는 것이 정상입니다.\
                 • 다른 영상을 사용할 때 소리만 나고 화면이 검다 → `VideoMaterial`이 영상 면에 제대로 들어갔는지 확인합니다.\
                 • 영상이 나오지 않는다 → 파일 이름·확장자와 Target Membership을 확인합니다.\
                 • 포털 크기나 위치가 맞지 않는다 → 인쇄물 또는 다른 화면에 표시한 포스터 이미지의 가로를 다시 재고, 에셋의 가로 크기를 미터 단위로 입력했는지 확인합니다.\
                 \
-                최종 검증 체크리스트: (1) 실제 기기에서만 테스트했는가, (2) 포스터 전체가 카메라에 들어오는가, (3) `AR Resources` 이름과 Width가 맞는가, (4) 영상 파일의 Target Membership이 켜져 있는가, (5) 포털이 포스터의 기울기와 함께 움직이는가를 순서대로 확인하세요.\
-                \
-                아래 영상은 실습에 사용하는 **샘플 영상 원본**이며, 앱의 실제 실행 녹화는 아닙니다. 최종 확인은 연결한 기기 화면에서 진행합니다.
+                최종 검증 체크리스트: (1) 실제 기기에서만 테스트했는가, (2) 포스터 전체가 카메라에 들어오는가, (3) `AR Resources` 이름과 Width가 맞는가, (4) 영상 파일의 Target Membership이 켜져 있는가, (5) 포털이 포스터의 기울기와 함께 움직이는가를 순서대로 확인하세요. 아래 영상은 실습에 사용하는 **샘플 영상 원본**이며, 앱의 실제 실행 녹화는 아닙니다. 최종 확인은 연결한 기기 화면에서 진행합니다.
 
                 @Video(source: "Cat-Box.mp4", poster: "cat-video-poster.png", alt: "실습에서 재생하는 고양이 샘플 영상 원본. 앱 실행 녹화가 아니다")
             }
